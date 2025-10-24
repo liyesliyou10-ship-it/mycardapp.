@@ -1,0 +1,17 @@
+# Use official R Shiny image
+FROM rocker/shiny:latest
+
+# Install required R packages
+RUN R -e "install.packages(c('shiny','shinyWidgets','bslib','colourpicker','shinyjs','webshot2','htmltools'), repos='https://cloud.r-project.org/')"
+
+# Copy your app into the container
+COPY MyCardApp /srv/shiny-server/MyCardApp
+
+# Make files writable
+RUN chmod -R 777 /srv/shiny-server/MyCardApp
+
+# Expose Shiny server port
+EXPOSE 3838
+
+# Start Shiny server
+CMD ["/usr/bin/shiny-server"]
